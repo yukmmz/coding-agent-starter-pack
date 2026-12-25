@@ -1,0 +1,9 @@
+.DS_Store
+*.log
+
+# Local notes (never published)
+.claude/
+CLAUDE.md
+scratch/
+tmp/
+*.tmp.md

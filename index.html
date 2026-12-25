@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>スターターパックの始め方</title>
+<meta name="description" content="Claude Code や Codex を、プログラマーでなくても使いこなせるようにする無料のセット。ダウンロードして文章を送ると、AI が案内しながら準備を進めます。">
+<meta property="og:title" content="スターターパックの始め方">
+<meta property="og:description" content="Claude Code や Codex を、プログラマーでなくても使いこなせるようにする無料のセット。ダウンロードして文章を送ると、AI が案内しながら準備を進めます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yukmmz.github.io/coding-agent-starter-pack/">
+<meta property="og:image" content="https://yukmmz.github.io/coding-agent-starter-pack/icon-192.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--yel:light-dark(#ffe58f,#f5d978);--on2:#171717;--bg:light-dark(#fff,#141414);--ink:light-dark(#171717,#f2f2f2);--sub:light-dark(#5e5e5e,#b0b0b0);--soft:light-dark(#f5f5f5,#212121);--mid:light-dark(#e8e8e8,#333);--main:light-dark(#cfcfcf,#5a5a5a);--deep:light-dark(#171717,#f2f2f2);--btn:light-dark(#171717,#f2f2f2);--onbtn:light-dark(#fff,#171717);--paper:light-dark(#fff,#141414);--ondeep:light-dark(#fff,#171717);--hot:light-dark(#b3261e,#ffa79f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+.in{max-width:660px;margin:auto;padding:0 20px}
+.bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding-top:10px}.bar .link{font-size:13px;color:var(--sub)}
+.link{background:none;color:var(--deep);padding:0;min-height:0;font-weight:500;text-decoration:underline;border-radius:4px}
+.fb{width:36px;height:36px;min-height:0;padding:0;border-radius:10px;background:var(--soft);color:var(--ink);border:1px solid var(--mid);display:grid;place-items:center;overflow:hidden}
+.fb-mark{display:inline-block;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.44rem;font-weight:384;letter-spacing:-.05em;line-height:1;transform:scaleX(.74)}
+.voice{margin:14px 0 0}footer{border-top:1px solid var(--mid);margin-top:40px;padding:18px 0 48px;font-size:14px;color:var(--sub)}footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}footer .link{font-size:14px}footer p{flex:1 0 100%;margin:0}
+dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid var(--mid);border-radius:16px;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{border:0;padding:0;margin:0 0 6px;font-size:20px}dialog p{margin:0 0 10px;font-size:15px}dialog h3{margin:12px 0 0;font-size:16px}dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+dialog label{display:block;font-weight:700;font-size:15px;margin-top:8px}dialog textarea,dialog input{display:block;width:100%;font:inherit;font-weight:500;padding:9px 12px;margin-top:3px;border:1px solid var(--main);border-radius:10px;background:var(--soft);color:var(--ink);resize:vertical}
+dialog .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}dialog .note{font-size:13px;color:var(--sub);margin:10px 0 0}#fbStatus{min-height:1.7em;margin:6px 0 0;font-weight:700}#fbStatus.err{color:var(--hot)}
+.plain{background:var(--mid);color:var(--ink)}#qr img{display:block;width:220px;max-width:100%;margin:6px auto}#qr .url{text-align:center;font-size:13px;overflow-wrap:anywhere}
+.top{border-bottom:1px solid var(--mid)}.top .in{display:grid;grid-template-columns:1fr clamp(92px,24%,150px);gap:14px;align-items:end;padding-top:18px}
+.top svg{display:block;width:100%}.top p{margin:6px 0 16px;line-height:1.6}
+h1{font-size:clamp(26px,6.8vw,36px);font-weight:900;line-height:1.25;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+h2{display:flex;align-items:center;gap:10px;font-size:clamp(21px,5.6vw,25px);font-weight:900;line-height:1.35;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--btn)}
+section{padding:32px 0 14px}main{padding-bottom:32px!important}
+p{margin:6px 0}ul,ol{padding-left:1.4em;margin:4px 0}
+.do{list-style:none;padding:0;counter-reset:n}.do>li{position:relative;padding:1px 0 1px 38px;margin:6px 0}
+.do>li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--mid);color:var(--ink);font-weight:700;font-size:15px;line-height:26px;text-align:center}
+figure{margin:8px 0;max-width:440px}figure svg,figure img{display:block;width:100%;height:auto;border-radius:12px}figure img{border:1px solid var(--mid)}figcaption{font-size:13px;color:var(--sub);margin-top:4px}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;cursor:pointer;min-height:44px;padding:7px 22px;background:var(--btn);color:var(--onbtn)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+#get{display:block;font-size:18px;font-weight:700;padding:13px;margin-top:8px;border-radius:99px;text-align:center;text-decoration:none;background:var(--btn);color:var(--onbtn)}
+#msg{min-height:1.7em;font-size:15px;color:var(--sub);margin:4px 0}
+a{color:var(--deep);overflow-wrap:anywhere}
+.tip{background:var(--soft);border-radius:12px;padding:6px 16px;margin:6px 0}#ready{font-weight:700;background:var(--yel);color:var(--on2);border-radius:12px;padding:8px 16px}
+.os{border:0;padding:0;margin:10px 0}.os legend{padding:0;margin-bottom:3px;font-weight:700}.os div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:3px;background:var(--soft);border-radius:24px}
+.os small{display:inline-block;font-size:14px;font-weight:500;color:var(--sub)}.os label{position:relative}.os input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.os label span{display:block;padding:8px 2px;border-radius:21px;font-weight:700;text-align:center}.os input:checked+span{background:var(--btn);color:var(--onbtn)}.os input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
+details{background:var(--soft);border-radius:12px;margin:6px 0;padding:0 16px}details[open]{padding-bottom:10px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-weight:700;padding:8px 0;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--deep);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.q,.mark,.ask{--c:light-dark(#4a4a4a,#dedede);--t:light-dark(#e6e6e6,#3d3d3d)}
+.q{white-space:nowrap}.q button,.mark{position:relative;display:inline-block;font-size:13px;line-height:1.6;font-weight:700;min-height:0;padding:1px 9px;margin-left:6px;border-radius:99px;background:var(--t);color:var(--c);vertical-align:1px}
+.mark{margin:0 2px}.q button::after{content:"";position:absolute;inset:-10px -3px}.q button[aria-expanded=true]{background:var(--c);color:var(--bg)}
+.ask{background:var(--t);border-radius:12px;padding:14px 16px;margin:12px 0}.ask p{margin:0 0 8px;font-weight:700;color:var(--c)}.ask .to{margin:8px 0 0;font-weight:500;color:var(--ink)}.ask pre{font-size:15px;line-height:1.7}
+pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}kbd{font:inherit;font-weight:700}
+</style></head><body>
+<div class="in bar"><button type="button" class="link" data-ver data-open="log" title="更新履歴"></button><button type="button" class="fb" data-open="fb" title="フィードバックを送る" aria-label="フィードバックを送る"><span class="fb-mark" aria-hidden="true">FB</span></button></div>
+<header class="top" id="top"><div class="in"><div><h1>スターター<wbr>パックの<wbr>始め方</h1><p>ダウンロードして文章を送ると、AI が案内しながら進めます。</p></div><svg viewBox="0 0 220 190" aria-hidden="true"><path d="M52 14h52v96H40z" fill="var(--mid)" transform="rotate(-9 78 60)"/><path d="M58 34h30M57 48h34M56 62h26" stroke="var(--deep)" stroke-width="6" transform="rotate(-9 78 60)"/><path d="M118 4h62v100h-62z" fill="var(--mid)" transform="rotate(9 150 54)"/><path d="m128 26 5 5 9-10m-14 29 5 5 9-10M150 28h20m-20 24h20" fill="none" stroke="var(--deep)" stroke-width="6" transform="rotate(9 150 54)"/><path d="M14 84h192v26H14z" fill="var(--main)"/><path d="M24 110h172v80H24z" fill="var(--btn)"/><path d="M88 126h44v44H88z" fill="var(--yel)"/><path d="M110 134v22m-10-9 10 10 10-10" fill="none" stroke="var(--on2)" stroke-width="6"/></svg></div></header>
+<main class="in">
+<section id="about">
+<h2>できること</h2>
+<p>Claude Code と Codex は、パソコンの中のファイルを使って、書類づくりや整理を代わりに進めてくれる AI です。このスターターパックは、プログラマーでない方でも、すぐに使いこなせるようにする無料のセットです。</p>
+<ul><li>毎回の面倒な作業を、次から一言で頼めるようにする</li><li>好みや決まりを覚えて、次の会話でも守るようにする</li><li>変える前に控えを取り、「元に戻して」で戻せるようにする</li><li>仕事ごとにフォルダを分けて、ファイルを整理する</li></ul>
+<details><summary>使う前に知っておくこと</summary><ul><li>個人が作った無料の配布物です。Anthropic や OpenAI の公式のものではありません。</li><li>スターターパックが、制作者に情報を送ることはありません。AI に渡した文章やファイルの扱いは、Claude や ChatGPT の決まりに従います。</li><li>まだ試している途中です。Mac では導入のプログラムだけを確かめました。Windows と、アプリの画面での導入は、これから確かめます。</li></ul></details>
+</section>
+
+<section id="s0">
+<h2>はじめに選ぶ</h2>
+<fieldset class="os"><legend>お使いのパソコン</legend><div><label><input type="radio" name="os" value="win"><span>Windows</span></label><label><input type="radio" name="os" value="mac"><span>Mac</span></label><label><input type="radio" name="os" value="other"><span>その他</span></label></div></fieldset>
+<fieldset class="os"><legend>使うアプリ</legend><div><label><input type="radio" name="app" value="claude"><span>Claude</span></label><label><input type="radio" name="app" value="codex"><span>Codex</span></label></div></fieldset>
+<ul><li>もう入れている方: 入れている方を選びます。</li><li>まだの方、迷う方: ChatGPT をよく使うなら <strong>Codex</strong>、それ以外の方は <strong>Claude</strong> がおすすめです。</li></ul>
+<p>有料プランが必要です。Claude は <strong>Pro</strong>（月 3,500 円ほど）、Codex は ChatGPT の <strong>Plus</strong>（月 3,000 円）を使います。</p>
+</section>
+
+<section id="ask-ai">
+<h2>途中で困ったら</h2>
+<ol class="do"><li>下の手順の中にある <span class="mark">AI に聞く</span> を押します（ここのは見本です）。やり方を聞く文章が出ます。<span data-app="none">（ボタンは、上の「使うアプリ」を選ぶと出ます）</span></li>
+<li>文章をコピーして、<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> か <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> の入力欄に貼り付けます（<span data-os="win"><kbd>Ctrl</kbd> と <kbd>V</kbd> </span><span data-os="other">、または </span><span data-os="mac"><kbd>⌘</kbd> と <kbd>V</kbd> </span>を同時に押します）。</li>
+<li>困っている画面のスクリーンショット（画面の写真）も貼り付けて、一緒に送るのがおすすめです。</li></ol>
+<details><summary>スクリーンショットの撮り方</summary>
+<div data-os="win"><p><strong>Windows の場合</strong></p>
+<figure><svg viewBox="0 0 600 330" role="img" aria-label="Windows キー、Shift、S を押し、撮りたい所の左上から右下までマウスを動かす絵"><rect width="600" height="330" fill="var(--mid)"/><rect x="130" y="16" width="76" height="62" rx="10" fill="var(--bg)" stroke="var(--deep)" stroke-width="3"/><path d="M152 32h13v13h-13zm17 0h13v13h-13zm-17 17h13v13h-13zm17 0h13v13h-13z" fill="var(--deep)"/><path d="M218 47h16m-8-8v16" stroke="var(--deep)" stroke-width="4"/><rect x="246" y="16" width="121" height="62" rx="10" fill="var(--bg)" stroke="var(--deep)" stroke-width="3"/><text x="306" y="56" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">Shift</text><path d="M378 47h16m-8-8v16" stroke="var(--deep)" stroke-width="4"/><rect x="406" y="16" width="64" height="62" rx="10" fill="var(--bg)" stroke="var(--deep)" stroke-width="3"/><text x="438" y="56" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">S</text>
+<rect x="70" y="100" width="460" height="230" fill="var(--main)"/><rect x="84" y="114" width="432" height="216" fill="var(--soft)"/><path d="M108 132h180M108 300h230" stroke="var(--main)" stroke-width="10"/>
+<rect x="170" y="172" width="250" height="100" fill="var(--bg)" stroke="var(--deep)" stroke-width="4" stroke-dasharray="12 8"/><path d="M190 190 392 256" stroke="var(--deep)" stroke-width="4"/><path d="m414 266-26 4 9-24z" fill="var(--deep)"/><circle cx="170" cy="172" r="9" fill="var(--deep)"/>
+<text x="160" y="164" font-size="24" font-weight="700" text-anchor="end" fill="var(--ink)">押す</text><text x="430" y="290" font-size="24" font-weight="700" fill="var(--ink)">離す</text></svg></figure>
+<ol class="do"><li>困っている画面を出します。<kbd>Windows</kbd> キーと <kbd>Shift</kbd> を押したまま、<kbd>S</kbd> を押して、手を離します。画面が少し暗くなります。</li><li>撮りたい所の左上でマウスのボタンを押し、押したまま右下まで動かして、離します。</li><li>ChatGPT などの画面に戻って入力欄を押し、<kbd>Ctrl</kbd> と <kbd>V</kbd> を同時に押すと、貼り付けられます。</li></ol></div>
+<div data-os="mac"><p><strong>Mac の場合</strong></p>
+<figure><svg viewBox="0 0 600 330" role="img" aria-label="control、shift、command、4 を押し、撮りたい所の左上から右下までマウスを動かす絵"><rect width="600" height="330" fill="var(--mid)"/><rect x="38" y="16" width="155" height="62" rx="10" fill="var(--bg)" stroke="var(--deep)" stroke-width="3"/><text x="116" y="56" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">control</text><path d="M205 47h16m-8-8v16" stroke="var(--deep)" stroke-width="4"/><rect x="233" y="16" width="121" height="62" rx="10" fill="var(--bg)" stroke="var(--deep)" stroke-width="3"/><text x="294" y="56" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">shift</text><path d="M366 47h16m-8-8v16" stroke="var(--deep)" stroke-width="4"/><rect x="394" y="16" width="64" height="62" rx="10" fill="var(--bg)" stroke="var(--deep)" stroke-width="3"/><text x="426" y="56" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">⌘</text><path d="M470 47h16m-8-8v16" stroke="var(--deep)" stroke-width="4"/><rect x="498" y="16" width="64" height="62" rx="10" fill="var(--bg)" stroke="var(--deep)" stroke-width="3"/><text x="530" y="56" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">4</text>
+<rect x="70" y="100" width="460" height="230" fill="var(--main)"/><rect x="84" y="114" width="432" height="216" fill="var(--soft)"/><path d="M108 132h180M108 300h230" stroke="var(--main)" stroke-width="10"/>
+<rect x="170" y="172" width="250" height="100" fill="var(--bg)" stroke="var(--deep)" stroke-width="4" stroke-dasharray="12 8"/><path d="M190 190 392 256" stroke="var(--deep)" stroke-width="4"/><path d="m414 266-26 4 9-24z" fill="var(--deep)"/><circle cx="170" cy="172" r="9" fill="var(--deep)"/>
+<text x="160" y="164" font-size="24" font-weight="700" text-anchor="end" fill="var(--ink)">押す</text><text x="430" y="290" font-size="24" font-weight="700" fill="var(--ink)">離す</text></svg></figure>
+<ol class="do"><li>困っている画面を出します。<kbd>control</kbd>、<kbd>shift</kbd>、<kbd>⌘</kbd> を押したまま、<kbd>4</kbd> を押して、手を離します。矢印が十字の形に変わります。</li><li>撮りたい所の左上でマウスのボタンを押し、押したまま右下まで動かして、離します。</li><li>ChatGPT などの画面に戻って入力欄を押し、<kbd>⌘</kbd> と <kbd>V</kbd> を同時に押すと、貼り付けられます。</li></ol></div>
+<p>パスワードやカード番号が写らないようにしてください。</p></details>
+<p>このページの分かりにくい所や、うまくいかなかったことは、<button type="button" class="link" data-open="fb">作った人に送れます</button>。</p>
+</section>
+
+<section id="s1">
+<h2><b>1</b>アプリを用意する</h2>
+<p data-app="none">上の「使うアプリ」を選ぶと、ここにすることが出ます。</p>
+<div id="q-acct" hidden>
+<fieldset class="os"><legend><span data-app="claude">Claude の有料プラン（Pro）の登録</span><span data-app="codex">ChatGPT の有料プラン（Plus）の登録</span><small>（該当するものを選択してください）</small></legend><div><label><input type="radio" name="acct" value="yes"><span>済んだ</span></label><label><input type="radio" name="acct" value="no"><span>まだ</span></label><label><input type="radio" name="acct" value="unknown"><span>分からない</span></label></div></fieldset>
+<div class="tip" data-show="acct-no"><div data-app="claude"><p><strong>Pro の月払い</strong>（22 ドル、3,500 円ほど）を選びます。年払いは 1 年分を先に払うので、選ばないでください。携帯電話とクレジットカードを用意し、記事のとおりに登録します。支払う前に、画面で金額を確かめてください。<span class="q" data-k="signup" data-only="claude"></span></p>
+<p data-os="win"><a href="https://kihilab.com/claude-code-setup/#:~:text=Claude%20Code%E3%82%92%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86" target="_blank" rel="noopener">Windows の記事（KiHi Lab）</a><br>読む所:「Claude 公式サイトでアカウント作成」</p><p data-os="mac"><a href="https://library.libecity.com/articles/01KRP0NF8HMC7P60YNS5P91YK5#custom-heading-id-4102769" target="_blank" rel="noopener">Mac の記事（ノウハウ図書館）</a><br>読む所: 1〜4</p></div>
+<div data-app="codex"><p><strong>Plus</strong>（月 3,000 円）を選びます。安い Go は、使える AI が限られるのでおすすめしません。携帯電話とクレジットカードを用意し、記事のとおりに登録します。支払う前に、画面で金額を確かめてください。<span class="q" data-k="signup" data-only="codex"></span></p>
+<p><a href="https://ainformation.jp/article/5474#ai-h7" target="_blank" rel="noopener">登録の記事（AInformation）</a><br>読む所:「登録の流れを詳しく解説」</p></div>
+<p>終わったら、上の「済んだ」を押します。</p></div>
+<div class="tip" data-show="acct-unknown"><div data-app="claude"><p><a href="https://claude.ai/" target="_blank" rel="noopener">Claude のサイト</a>を開いてログインし、左下の自分の名前 →「設定」→「請求」の順に押します。<span class="q" data-k="plan" data-only="claude"></span></p><ul><li>Pro、Max、Ultra のどれかが出ている: 「済んだ」</li><li>Free と出ている、登録した覚えが無い: 「まだ」</li><li>払った覚えがあるのにログインできない: 二重に払わないよう、登録し直さずに、上の「AI に聞く」を押します</li></ul></div>
+<div data-app="codex"><p><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> を開いてログインし、自分のアイコン →「設定」→「アカウント」の順に押します。<span class="q" data-k="plan" data-only="codex"></span></p><ul><li>Plus か Pro と出ている: 「済んだ」</li><li>無料か Go と出ている、登録した覚えが無い: 「まだ」</li><li>払った覚えがあるのにログインできない: 二重に払わないよう、登録し直さずに、上の「AI に聞く」を押します</li></ul></div></div>
+</div>
+<div id="q-inst" hidden>
+<fieldset class="os"><legend><span data-app="claude">Claude</span><span data-app="codex">ChatGPT</span> のアプリをパソコンに入れる<small>（該当するものを選択してください）</small></legend><div><label><input type="radio" name="inst" value="yes"><span>済んだ</span></label><label><input type="radio" name="inst" value="no"><span>まだ</span></label><label><input type="radio" name="inst" value="unknown"><span>分からない</span></label></div></fieldset>
+<div class="tip" data-show="inst-no"><div data-app="claude"><p><a href="https://claude.com/download" target="_blank" rel="noopener">公式のダウンロードページ</a>から入れて開き、登録したアカウントでログインします。<span class="q" data-k="install" data-only="claude"></span></p>
+<p data-os="win"><a href="https://kihilab.com/claude-code-setup/#:~:text=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%97%E3%81%9F%E3%80%8CClaudeSetup.exe%E3%80%8D%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB" target="_blank" rel="noopener">Windows の記事（KiHi Lab）</a><br>読む所:「Claude デスクトップアプリのインストールから起動」</p><p data-os="mac"><a href="https://library.libecity.com/articles/01KRP0NF8HMC7P60YNS5P91YK5" target="_blank" rel="noopener">Mac の記事（ノウハウ図書館）</a><br>読む所: 5〜8（目次の「5.」を押すと飛べます）</p></div>
+<div data-app="codex"><p><a href="https://chatgpt.com/download" target="_blank" rel="noopener">公式のダウンロードページ</a>から入れて開き、登録したアカウントでログインします。Codex は、このアプリの中にあります。<span class="q" data-k="install" data-only="codex"></span></p>
+<p><a href="https://ai-bo.jp/codex%E3%81%AE%E5%A7%8B%E3%82%81%E6%96%B9/#:~:text=%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%8B%E3%82%89Codex%E3%82%92%E9%81%B8%E3%81%B6%E3%81%BE%E3%81%A7%E3%81%AF" target="_blank" rel="noopener">Codex の始め方（ai-bo）</a><br>読む所:「インストールとサインインはどう進める？4ステップ」</p></div>
+<p>終わったら、上の「済んだ」を押します。</p></div>
+<div class="tip" data-show="inst-unknown"><p>パソコンの検索欄<span data-os="win">（Windows は画面の下）</span><span data-os="mac">（Mac は <kbd>⌘</kbd> とスペースキー）</span>に「<span data-app="claude">Claude</span><span data-app="codex">ChatGPT</span>」と打ちます。<span data-app="claude"><span class="q" data-k="check" data-only="claude"></span></span><span data-app="codex"><span class="q" data-k="check" data-only="codex"></span></span></p><ul><li>アプリが出てきて、開ける: 「済んだ」</li><li>出てこない: 「まだ」</li></ul></div>
+</div>
+<p id="ready" role="status" hidden>準備ができました。手順 2 へ進んでください。</p>
+</section>
+
+<section id="s2">
+<h2><b>2</b>ダウンロードする</h2>
+<a id="get" href="starter-pack.zip" download>スターターパックをダウンロード</a><p id="msg">ZIP（ファイルを 1 つにまとめたもの）・約 279 KB</p>
+<p>ダウンロードしたファイルは、<strong>開かなくて大丈夫です。</strong></p>
+</section>
+
+<section id="s3">
+<h2><b>3</b>アプリに文章を送る</h2>
+<ol class="do"><li>この文章をコピーします。<div><button id="copy">文章をコピー</button><details><summary>文章の中身を見る</summary><pre id="prompt">スターターパックを導入してください。
+ダウンロードフォルダから、名前が「starter-pack」で始まる
+ZIP ファイルかフォルダを探してください。
+中に SETUP.md と version.txt の両方があるものだけが対象です。
+いくつもあれば、version.txt の日時が一番新しいものを使います。
+ZIP は新しいフォルダに展開し、SETUP.md に従って進めてください。
+ダウンロードフォルダに無ければ、同じ条件でパソコンの中を探し、
+それでも無ければ、導入せずに教えてください。</pre></details></div></li>
+<li><span data-app="none">アプリを開き、Claude なら「Code」、ChatGPT なら「Codex」を選びます。</span><span data-app="claude">Claude のアプリを開き、「Code」を選びます。</span><span data-app="codex">ChatGPT のアプリを開き、「Codex」を選びます。</span><span class="q" data-k="mode"></span></li>
+<li>新しい会話を始めます。<span class="q" data-k="new"></span></li>
+<li>文章を貼り付けて、送ります。貼り付けは<span data-os="win"> <kbd>Ctrl</kbd> と <kbd>V</kbd></span><span data-os="other">、または</span><span data-os="mac"> <kbd>⌘</kbd> と <kbd>V</kbd></span> を同時に押します。</li></ol>
+</section>
+
+<section id="s4">
+<h2><b>4</b>質問に答えて、待つ</h2>
+<p>10〜20 分ほどかかります。その間にすることは 3 つです。</p>
+<ol class="do"><li>質問には、迷ったら「おすすめで」と答えます。</li><li>許可の画面が出たら、直前の説明を読んで許可します。<span class="q" data-k="permit"></span></li><li>案内ページが自動で開いたら、書いてある 3 つを順に行います。</li></ol>
+<p>案内ページに<strong>この緑の印が出たら、完了です。</strong></p>
+<figure><img src="done.png" width="1280" height="528" alt="案内ページに、緑の丸いチェックの印と「セットアップが完了しました」の文字が出ている画面"></figure>
+</section>
+
+<section id="s5">
+<h2><b>5</b>使い始める</h2>
+<ol class="do"><li>アプリを開き、新しい会話を始めます。</li><li>導入のときに AI が作ったフォルダを選びます。<span class="q" data-k="folder"></span></li><li>やりたいことを書いて送ります。</li></ol>
+</section>
+
+<section id="help">
+<h2>よくある困りごと</h2>
+<details><summary>記事を開いたら、違う所が出た</summary><p>「読む所」に書いた名前か番号の章を探してください。</p></details>
+<details><summary>フォルダを選ばないと送れない</summary><p>「ダウンロード」フォルダを選んでください。</p></details>
+<details><summary>ファイルが見つからないと言われた</summary><p>手順 2 のボタンでもう一度ダウンロードし、「ダウンロードし直しました」と送ってください。</p></details>
+<details><summary>許可してよいか分からない</summary><p>手順 4 の「AI に聞く」の文章で、ChatGPT などに聞けます。それでも不安なら、許可せずにキャンセルし、アプリに「今の許可は何のため？」と聞いてください。</p></details>
+<details><summary>途中で止まった</summary><p>同じ会話に「続けて」と送ってください。</p></details>
+<details><summary>緑の印が出ない</summary><ol><li>アプリに、質問や許可の画面が出ていないかを見ます。</li><li>案内ページが開いていなければ、アプリに「案内ページを開いて」と送ります。</li><li>案内ページの「セットアップ」で、3 つとも印が付いているかを見ます。</li><li>「話し方の設定」で作った文章を、アプリに送ったかを確かめます。</li><li>アプリに「緑の印が出ます」と出ているなら、案内ページの「準備ができた」を押します。</li></ol></details>
+<p class="voice"><button type="button" class="plain" data-open="fb">意見や困ったことを送る</button></p>
+</section>
+</main>
+<footer><div class="in"><button type="button" class="link" data-open="qr">QR コード</button><button type="button" class="link" data-open="log">更新履歴</button><a href="https://yukmmz.github.io/" target="_blank" rel="noopener">ほかのアプリ</a><a href="https://github.com/yukmmz/coding-agent-starter-pack" target="_blank" rel="noopener">GitHub</a><p>無料。写すことも、配ることも自由です（MIT ライセンス）。</p></div></footer>
+<dialog id="fb" aria-labelledby="fbTitle"><form id="fbForm" novalidate><h2 id="fbTitle">フィードバックを送る</h2><p>分かりにくかった所、うまくいかなかったこと、ほしい機能などをお寄せください。</p>
+<label>内容<textarea id="fbMessage" maxlength="2000" rows="6" placeholder="例: 手順 3 で、文章を送っても始まらなかった"></textarea></label>
+<label>連絡先（任意・返信がほしい場合）<input id="fbContact" type="text" maxlength="200" autocomplete="email"></label>
+<input id="fbWebsite" class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="note">送信を押したときに、書いた内容とページの名前・版・表示言語だけを、作った人に送ります。パスワードなどは書かないでください。</p><p id="fbStatus" role="status"></p>
+<div class="row"><button type="button" class="plain" data-close>閉じる</button><button id="fbSend">送信</button></div></form></dialog>
+<dialog id="log" aria-labelledby="logTitle"><h2 id="logTitle">更新履歴</h2><div id="logList"></div><p class="note">新しい版を使うには、もう一度ダウンロードして、手順 3 と同じ文章を送ります。</p><div class="row"><button type="button" class="plain" data-close>閉じる</button></div></dialog>
+<dialog id="qr" aria-labelledby="qrTitle"><h2 id="qrTitle">このページの QR コード</h2><img src="qr.svg" alt="このページの QR コード"><p class="url">https://yukmmz.github.io/coding-agent-starter-pack/</p><div class="row"><button type="button" class="plain" data-close>閉じる</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+// AI に聞く文章。[やりたいこと, 今の状況]。{app}・{mode}・{plan} はアプリごとの言葉に替わる
+const APP={claude:["Claude のデスクトップアプリ","Code","Claude の Pro プラン"],codex:["ChatGPT のデスクトップアプリ","Codex","ChatGPT の Plus プラン"]};
+const ASK={
+plan:["{mode} を使うために、{plan}（またはそれより上のプラン）の契約が、もう済んでいるかを確かめたい","前に登録したかどうかを覚えていないか、登録したはずなのにログインできません。二重に登録や支払いをしないように、確かめる方法と、足りないときに次にすることを教えてください"],
+check:["{app}が、パソコンにもう入っているかを確かめたい","アプリの探し方が分かりません。入っていないときに次にすることも教えてください"],
+install:["{app}をパソコンに入れて、ログインしたい","アカウントの登録は済んでいます。公式のダウンロードページの開き方から教えてください"],
+signup:["{mode} を使うために、アカウントを登録して、{plan}を月払いで契約したい","まだ登録していないか、無料のままです。今の料金を最新の公式情報で確かめ、まちがえて年払いや高いプランを選ばないように教えてください"],
+mode:["{app}を開いて、その中の「{mode}」を選びたい","アプリはパソコンに入れてあります。どこから開くのか、「{mode}」がどこにあるのかが分かりません"],
+new:["{app}の「{mode}」で、新しい会話を始めたい","「{mode}」の画面は開いています。「新しい会話」の意味と、どこを押すのかが分かりません。フォルダは選ばなくてよく、選ばないと送れないときは「ダウンロード」フォルダを選ぶように言われています"],
+permit:["{app}の「{mode}」に出た、許可を求める画面にどう答えるか決めたい","「{mode}」に、書類づくりなどを助ける設定ファイル一式を入れてもらっている途中です。Git と uv という部品を入れることと、アプリの設定に書き足すことは聞いています。この後、許可の画面の写真を送るか、書いてある言葉を打って伝えます。まず画面の写真の撮り方を教えてください。その後で、何をする許可なのか、許可してよさそうかを教えてください"],
+folder:["{app}の「{mode}」で、導入のときに作ったフォルダを選んで、新しい会話を始めたい","フォルダはもうできています。名前と場所は、「{mode}」の完了の案内に書いてあります。どこで選ぶのか分かりません"]};
+// パソコンの種類。最初は Windows。選び直すと、次に開いたときも残る
+const OS={win:"私のパソコンは Windows です。",mac:"私のパソコンは Mac です。",other:"私のパソコンは、Windows でも Mac でもありません。"};
+let os="";try{os=localStorage.getItem("os")||""}catch{}
+if(!OS[os])os="win";
+// パソコンの種類に合う説明だけを見せる。「その他」には両方見せる
+const fit=()=>document.querySelectorAll("[data-os]").forEach(x=>x.hidden=x.dataset.os!==os&&(os!=="other"));fit();
+document.querySelectorAll('[name="os"]').forEach(x=>{x.checked=x.value===os;x.onchange=()=>{os=x.value;fit();try{localStorage.setItem("os",os)}catch{}
+  document.querySelectorAll(".ask").forEach(d=>d.querySelector("pre").textContent=text(d.dataset.k,d.classList.contains("codex")?"codex":"claude"))}});
+// 手順 1 の答え。アプリを選ぶと 2 つの質問が出る。アプリごとに覚え、選んだアプリの説明とボタンだけを見せる
+let st={};try{st=JSON.parse(localStorage.getItem("start"))||{}}catch{}
+const draw=()=>{const a=APP[st.app]?st.app:"",v=a&&st[a]||{};
+  document.querySelectorAll("[data-app]").forEach(x=>x.hidden=x.dataset.app!==(a||"none"));
+  document.querySelectorAll(".q button").forEach(x=>x.hidden=!x.classList.contains(a||"none"));
+  document.querySelectorAll("[data-show]").forEach(x=>{const [k,w]=x.dataset.show.split("-");x.hidden=v[k]!==w});
+  $("q-acct").hidden=$("q-inst").hidden=!a;$("ready").hidden=!(v.acct==="yes"&&v.inst==="yes");
+  for(const [k,w] of [["app",a],["acct",v.acct],["inst",v.inst]])document.querySelectorAll(`[name="${k}"]`).forEach(x=>x.checked=x.value===w)};
+document.querySelectorAll('[name="app"],[name="acct"],[name="inst"]').forEach(x=>x.onchange=()=>{
+  if(x.name==="app")st.app=x.value;else st[st.app]={...st[st.app],[x.name]:x.value};
+  try{localStorage.setItem("start",JSON.stringify(st))}catch{}
+  document.querySelectorAll(".ask").forEach(d=>d.remove());document.querySelectorAll(".q button").forEach(b=>{b.setAttribute("aria-expanded","false");b.removeAttribute("aria-controls")});draw()});
+const text=(k,a)=>{const f=s=>s.replaceAll("{app}",APP[a][0]).replaceAll("{mode}",APP[a][1]).replaceAll("{plan}",APP[a][2]);return `${OS[os]}
+次のやり方を教えてください。
+
+【やりたいこと】
+${f(ASK[k][0])}
+
+【使うアプリ】
+${APP[a][0]}（その中の「${APP[a][1]}」という機能）
+
+【今の状況】
+${f(ASK[k][1])}
+
+【教え方のお願い】
+・パソコンに詳しくない人にも分かる説明でお願いします。
+・押す場所を、1 つずつ順番に教えてください。
+・専門用語は、ふだんの言葉に言いかえるか、意味を添えてください。
+・画面は変わっていることがあります。できれば最新の情報を調べ、確かでないことは「確かではない」と書いてください。
+・私の画面と違うときは、何が見えているかを聞いてください。`};
+document.querySelectorAll(".q").forEach(s=>{const k=s.dataset.k;
+  for(const a of s.dataset.only?[s.dataset.only]:["claude","codex"]){
+    const b=document.createElement("button"),id=`ask-${k}-${a}`,name=a==="claude"?"Claude":"Codex";
+    b.type="button";b.className=a;b.id="b-"+id;b.textContent="AI に聞く";b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","AI に聞く（"+name+" でのやり方を聞く文章を出す）");
+    b.onclick=()=>{const was=b.getAttribute("aria-expanded")==="true",host=s.closest("li,p");
+      s.querySelectorAll("button").forEach(x=>{x.setAttribute("aria-expanded","false");x.removeAttribute("aria-controls")});document.querySelector(`.ask[data-k="${k}"][data-g="${s.dataset.only||"both"}"]`)?.remove();
+      if(was)return;
+      const d=document.createElement("div"),p=document.createElement("p"),t=document.createElement("pre"),c=document.createElement("button");
+      d.className="ask "+a;d.id=id;d.dataset.k=k;d.dataset.g=s.dataset.only||"both";p.textContent=`この手順が分からないときに、AI に聞く文章（${name} 用）`;t.id="t-"+id;t.textContent=text(k,a);c.type="button";c.textContent="文章をコピー";c.onclick=()=>copy(c,t);
+      const h=document.createElement("p");h.className="to";h.innerHTML='コピーして、<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> か <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> に貼り付けて送ります。困っている画面のスクリーンショットも一緒に送ると、伝わりやすくなります（<a href="#ask-ai">撮り方</a>）。';d.append(p,t,c,h);host.tagName==="LI"?host.append(d):host.after(d);b.setAttribute("aria-expanded","true");b.setAttribute("aria-controls",id)};
+    s.append(b)}});
+draw();
+const copy=async(b,t)=>{try{await navigator.clipboard.writeText(t.textContent);b.textContent="コピーしました";setTimeout(()=>b.textContent="文章をコピー",2500)}catch{t.closest("details")?.setAttribute("open","");getSelection().selectAllChildren(t);b.textContent="Ctrl（Mac は ⌘）と C を押してください"}};
+$("copy").onclick=()=>copy($("copy"),$("prompt"));
+// 版と更新履歴。新しい順に書き、先頭を今の版とする
+const LOG=[["0.1.0","2026-12-25",["最初の版を公開しました。"]]];
+document.querySelectorAll("[data-ver]").forEach(x=>x.textContent="v"+LOG[0][0]);
+$("logList").innerHTML=LOG.map(([v,d,a])=>`<h3>v${v}（${d}）</h3><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("");
+// 小窓。Esc はブラウザが閉じる。外側を押しても閉じる
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.open==="fb")note("");$(b.dataset.open).showModal()}));
+document.querySelectorAll("dialog").forEach(d=>{let down=false;d.addEventListener("pointerdown",e=>down=e.target===d);d.addEventListener("click",e=>{if(e.target.closest("[data-close]")||(down&&e.target===d))d.close()})});
+// FB。送り先はほかのアプリと共通（apps-operator の webapp-feedback）
+const FEEDBACK_URL="https://script.google.com/macros/s/AKfycbxFJ-rTK2e5h05r6_j0RJJu-1Fo4Or3nsAnYcnGXC2i9I8FEdOIbNaXI1BfjunkQHEP/exec";
+const note=(s,bad)=>{$("fbStatus").textContent=s;$("fbStatus").className=bad?"err":""};
+$("fbForm").onsubmit=async e=>{e.preventDefault();const message=$("fbMessage").value.trim();
+  if(!message){note("内容を入力してください。",true);$("fbMessage").focus();return}
+  $("fbSend").disabled=true;note("送信中…");
+  try{
+    // text/plain にするのは、受け口が事前の確認（CORS preflight）に答えられないため
+    const r=await fetch(FEEDBACK_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({app:"coding-agent-starter-pack",version:LOG[0][0],lang:"ja",message,contact:$("fbContact").value.trim(),website:$("fbWebsite").value})});
+    if(!(await r.json()).ok)throw 0;
+    $("fbMessage").value=$("fbContact").value="";note("送信しました。ありがとうございます！")
+  }catch{note("送信できませんでした。時間をおいてもう一度お試しください。",true)}
+  $("fbSend").disabled=false};
+}
+</script></body></html>
