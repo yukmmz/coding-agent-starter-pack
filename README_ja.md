@@ -1,4 +1,4 @@
-# Coding Agent Starter Pack（スターターパック）
+# Coding Agent Starter Pack（コーディングエージェントスターターパック）
 
 *[English](README.md) / 日本語*
 

@@ -11,7 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.8 "Hiragino Sans","BIZ UDPGothic","Yu Gothic UI","Meiryo",system-ui,sans-serif}
 .bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
 .bar>div,main{max-width:800px;margin:0 auto;padding:0 20px}
-.bar>div{display:flex;gap:4px;padding-top:8px;padding-bottom:8px}
+.bar>div{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}.brand{flex:none;width:12.2em;font-size:13px;font-weight:800;line-height:1.35;word-break:keep-all}#nav{flex:1;display:flex;gap:4px}
 .bar a{padding:8px 14px;border-radius:99px;color:var(--sub);text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap}
 .bar a:hover{background:var(--soft)}
 .bar a[aria-current]{background:var(--ink);color:#fff}
@@ -107,12 +107,13 @@ textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.7;padding:1
 @media(max-width:760px){.slide{--u:.8px;height:auto}.slide .in{height:auto;padding:20px 16px 40px}.slide h1{font-size:23px;margin:14px 0 18px;text-align:left}.slide .ttl{font-size:15px}.slide .note{font-size:14px}.slide .mid{gap:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards>div{padding:14px 8px}.two{grid-template-columns:minmax(0,1fr);gap:12px}.flow{flex-direction:column;align-items:stretch;gap:10px}.flow>div{flex:none;padding:16px}.flow>i{align-self:center;border-width:16px 16px 0;border-color:var(--fill) transparent transparent}.flow .ico{width:60px;height:60px;margin-bottom:8px}.agenda .in{display:block;border-width:8px}.agenda h1{margin:0 0 14px}.agenda br{display:none}.agenda li a{font-size:18px;gap:12px}.turn .btn{min-width:0;padding:9px 18px}}
 :focus-visible,.seg input:focus-visible+span{outline:3px solid var(--main);outline-offset:2px}
 h1:focus-visible{outline:0}
-@media(max-width:600px){main{padding-top:20px}h1{font-size:25px}.panel{padding:18px}.lead{padding:20px}.bar>div{padding-left:10px;padding-right:10px;gap:0;justify-content:space-between}.bar a{font-size:13px;padding:8px 7px}.bar .gear{margin-left:0}.bar .gear svg{display:none}.list a{padding:12px 14px;gap:12px}.task a::after{display:none}.wait{padding:12px 14px;gap:12px}.task button{min-width:88px;margin:0 12px 0 0}}
+@media(max-width:760px){.bar>div{flex-direction:column;align-items:stretch;gap:2px}.brand{width:auto;font-size:12px}}
+@media(max-width:600px){main{padding-top:20px}h1{font-size:25px}.panel{padding:18px}.lead{padding:20px}.bar>div{padding-left:10px;padding-right:10px}#nav{gap:0;justify-content:space-between}.brand{padding-left:7px}.bar a{font-size:13px;padding:8px 7px}.bar .gear{margin-left:0}.bar .gear svg{display:none}.list a{padding:12px 14px;gap:12px}.task a::after{display:none}.wait{padding:12px 14px;gap:12px}.task button{min-width:88px;margin:0 12px 0 0}}
 @media(max-width:385px){.bar>div{padding-left:6px;padding-right:6px}.bar a{font-size:12px;padding:8px 5px}}
 </style>
 </head>
 <body>
-<div class="bar"><div id="nav"></div></div>
+<div class="bar"><div><span class="brand">コーディングエージェント<wbr>スターターパック</span><div id="nav"></div></div></div>
 <main id="view"></main>
 
 <script>
