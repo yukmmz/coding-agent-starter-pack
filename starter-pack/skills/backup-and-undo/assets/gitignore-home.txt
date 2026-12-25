@@ -1,0 +1,22 @@
+# starter-pack: このフォルダの控えは、スターターパックが自動で取る
+# スキルとルールだけを控える。認証情報や会話の履歴は入れない。
+/*
+!/.gitignore
+!/CLAUDE.md
+!/AGENTS.md
+!/AGENTS.override.md
+!/rules/
+!/skills/
+!/output-styles/
+.DS_Store
+.env
+.env.*
+*パスワード*
+*暗証番号*
+*[Pp]assword*
+*[Cc]redentials*
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx

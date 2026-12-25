@@ -27,6 +27,8 @@
 python3 -m http.server 8000
 ```
 
+ZIP の中身の原本は `starter-pack/` と `guide.html` です。直したら `uv run python build.py` で ZIP を作り直します。
+
 ## 保存データ
 
 ページで選んだもの（パソコンの種類、アプリ）は、お使いのブラウザの中だけに保存します。

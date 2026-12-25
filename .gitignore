@@ -1,8 +1,11 @@
 .DS_Store
 *.log
+__pycache__/
+.ruff_cache/
 
 # Local notes (never published)
 .claude/
+.claudeignore
 CLAUDE.md
 scratch/
 tmp/

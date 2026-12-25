@@ -27,6 +27,8 @@ Open the page above and follow the steps: download the ZIP, then send one messag
 python3 -m http.server 8000
 ```
 
+The pack's source is in `starter-pack/` (plus `guide.html`). After editing it, rebuild the ZIP with `uv run python build.py`.
+
 ## Saved data
 
 The page keeps your choices (computer, app) in your browser only. Nothing is sent to the developer except what you write

@@ -1,0 +1,35 @@
+# starter-pack: このフォルダの控えは、スターターパックが自動で取る
+# 控えに入れないもの（大きいもの、一時的なもの、秘密のもの）
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+.env
+.env.*
+*パスワード*
+*暗証番号*
+*[Pp]assword*
+*[Cc]redentials*
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.zip
+*.7z
+*.rar
+*.iso
+*.dmg
+*.exe
+*.msi
+node_modules/
+.venv/
+__pycache__/
+starter-pack/
+starter-pack-old-*/

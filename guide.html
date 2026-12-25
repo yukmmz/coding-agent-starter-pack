@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめに</title>
+<style>
+:root{color-scheme:light;--yel:#ffe58f;--ink:#171717;--sub:#5e5e5e;--line:#e8e8e8;--bg:#fff;--main:#171717;--fill:#cfcfcf;--soft:#f5f5f5;--mid:#e8e8e8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.8 "Hiragino Sans","BIZ UDPGothic","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+.bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.bar>div,main{max-width:800px;margin:0 auto;padding:0 20px}
+.bar>div{display:flex;gap:4px;padding-top:8px;padding-bottom:8px}
+.bar a{padding:8px 14px;border-radius:99px;color:var(--sub);text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap}
+.bar a:hover{background:var(--soft)}
+.bar a[aria-current]{background:var(--ink);color:#fff}
+.bar .gear{margin-left:auto;display:flex;align-items:center;gap:6px}
+main{padding-top:28px;padding-bottom:64px}
+h1{font-size:30px;font-weight:800;line-height:1.4;margin:0 0 8px;outline:0}
+h2{font-size:19px;margin:0 0 6px}
+.lead{background:var(--soft);border-radius:16px;padding:26px 28px}
+.lead p{margin:0}
+.panel>:last-child{margin-bottom:0}
+p{margin:0 0 14px}
+.sub{color:var(--sub)}
+a{color:var(--main)}
+.back{display:inline-block;margin-bottom:14px;color:var(--main);font-size:15px}
+.panel{background:var(--soft);border-radius:16px;padding:22px 24px;margin:12px 0}
+.list{list-style:none;padding:0;margin:16px 0}
+.list li{background:var(--soft);border-radius:14px;margin:8px 0}
+.list a{display:flex;align-items:center;gap:16px;padding:14px 20px;color:inherit;text-decoration:none;border-radius:14px}
+.list a:hover{background:var(--mid)}
+.list a::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border:solid var(--main);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.list strong{display:block;font-weight:700;line-height:1.5}
+.list small{display:block;font-size:14px;line-height:1.5;color:var(--sub)}
+.check{flex:none;width:30px;height:30px;background:#fff;border:3px solid #b5b5b5;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px;line-height:1}
+.list .task{display:flex;align-items:center}
+.task a{flex:1;min-width:0}
+.task button{flex:none;margin:0 16px 0 8px;padding:8px 12px;font-size:15px;min-width:104px}
+.wait button{flex:none;padding:8px 14px;font-size:15px}
+.done .check{background:var(--ink);border-color:var(--ink)}
+.done strong{color:var(--sub)}
+.wait{display:flex;align-items:center;gap:16px;padding:14px 20px}.wait em{margin-left:auto;font-style:normal;font-size:15px;font-weight:700;color:var(--sub);white-space:nowrap}
+.finish{text-align:center;background:#dcf5e6;border-radius:16px;padding:26px 22px;margin:0 0 20px}.finish h1{margin:10px 0 4px}.finish p{margin:0}
+.finish i{display:grid;place-items:center;width:76px;height:76px;margin:auto;border-radius:50%;background:#1f8a4c;color:#fff;font:700 44px/1 sans-serif}
+.eg{list-style:none;margin:0 0 16px;padding:0}
+.eg li{display:flex;gap:12px;padding:6px 0;line-height:1.6}
+.eg b{flex:0 0 5em;color:var(--main)}
+.ask{background:#fff;border-radius:12px;padding:12px 16px;margin:0}
+.photo{display:block;max-width:100%;max-height:440px;height:auto;margin:14px auto 0;border:1px solid var(--mid);border-radius:12px}
+.row{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+fieldset{border:0;margin:0;padding:0 0 18px;min-width:0}
+fieldset:last-child{padding-bottom:0}
+legend{padding:0;font-weight:700;line-height:1.6}
+.hint{font-size:15px;color:var(--sub);margin:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px;padding:4px;background:#fff;border-radius:26px}
+.seg label{position:relative;display:grid}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;text-align:center;padding:8px 4px;min-height:44px;border-radius:22px;font-size:15px;line-height:1.4}
+.seg label:hover span{background:var(--soft)}
+.seg input:checked+span{background:var(--ink);color:#fff;font-weight:700}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;border-radius:99px;padding:9px 26px;border:0;background:var(--ink);color:#fff;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#3d3d3d}
+.plain{background:var(--mid);color:var(--ink)}
+.plain:hover{background:#dadada}
+textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.7;padding:14px;border:2px solid var(--mid);border-radius:12px;background:#fff;color:var(--ink);resize:vertical;margin:10px 0 14px;display:block}
+/* 「知っておくこと」のスライド。1280×720 の紙面を画面に合わせて拡大縮小し、スマホでは 1 列に崩す */
+.wide{max-width:1320px;padding-top:16px;padding-bottom:24px}
+.deck{container-type:inline-size;width:min(100%,max(800px,(100vh - 175px)*16/9));margin:0 auto}
+.slide{--u:calc(100cqw/1280);height:calc(var(--u)*720);position:relative;border:1px solid var(--line);border-radius:calc(var(--u)*16);overflow:hidden;font-size:calc(var(--u)*22);line-height:1.6;word-break:auto-phrase}
+.slide .in{height:100%;padding:calc(var(--u)*34) calc(var(--u)*44) calc(var(--u)*46);display:flex;flex-direction:column}
+.slide p,.slide h1,.slide h3{margin:0}
+.slide .ttl{align-self:flex-start;border-left:calc(var(--u)*6) solid var(--main);padding-left:calc(var(--u)*12);font-size:calc(var(--u)*19);font-weight:700;line-height:1.4}
+.slide h1{font-size:calc(var(--u)*34);text-align:center;margin-top:calc(var(--u)*20)}
+.slide .mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*28);padding-top:calc(var(--u)*20)}
+.slide .note{font-size:calc(var(--u)*16);color:var(--sub)}
+.slide .no{position:absolute;right:calc(var(--u)*24);bottom:calc(var(--u)*14);font-size:calc(var(--u)*15);color:var(--sub)}
+.slide h3{font-size:calc(var(--u)*25);line-height:1.4;color:var(--main)}
+.slide em{font-style:normal;font-weight:700;color:var(--main)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*20)}
+.cards>div,.flow>div,.two>div{align-self:stretch;background:var(--soft);border-radius:calc(var(--u)*16);padding:calc(var(--u)*20) calc(var(--u)*18);text-align:center}
+.cards .key{background:var(--yel)}
+.ico{display:grid;place-items:center;width:calc(var(--u)*68);height:calc(var(--u)*64);margin:0 auto calc(var(--u)*8);border-radius:50%;background:var(--mid);color:var(--main)}
+.ico svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.key .ico{background:#fff}
+.flow{display:flex;align-items:stretch;gap:calc(var(--u)*18)}
+.flow>div{flex:1;min-width:0;padding:calc(var(--u)*30) calc(var(--u)*22)}
+.flow>i{flex:none;align-self:center;border:solid transparent;border-width:calc(var(--u)*20) 0 calc(var(--u)*20) calc(var(--u)*24);border-left-color:var(--fill)}
+.flow .ico{width:calc(var(--u)*92);height:calc(var(--u)*92);margin-bottom:calc(var(--u)*16)}
+.flow .ico{margin-top:calc(var(--u)*14)}
+.flow p,.two p{margin-top:calc(var(--u)*8)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*28)}
+.two>div{padding:calc(var(--u)*28) calc(var(--u)*28)}
+.slide .warn{text-align:center;font-size:calc(var(--u)*25);font-weight:700}
+.slide .say{display:inline-block;background:#fff;border-radius:calc(var(--u)*12);padding:calc(var(--u)*8) calc(var(--u)*18);margin-top:calc(var(--u)*12);font-weight:700}
+.agenda .in{display:grid;grid-template-columns:29% 1fr;align-items:center;gap:calc(var(--u)*36);border:calc(var(--u)*14) solid var(--fill)}
+.agenda h1{font-size:calc(var(--u)*38);margin:0;color:var(--main);line-height:1.5}
+.agenda h2{font-size:calc(var(--u)*19);color:var(--sub);margin:0;line-height:1.6}
+.agenda ol{list-style:none;margin:0 0 calc(var(--u)*22);padding:0}.agenda ol:last-child{margin:0}
+.agenda li{border-bottom:2px dotted var(--fill)}
+.agenda li a{display:flex;gap:calc(var(--u)*20);padding:calc(var(--u)*11) calc(var(--u)*10);color:var(--ink);text-decoration:none;font-size:calc(var(--u)*25);font-weight:700;line-height:1.5}
+.agenda li a:hover{background:var(--soft)}
+.agenda li b{color:var(--main)}
+.turn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:min(100%,max(800px,(100vh - 175px)*16/9));margin:14px auto 0}
+.turn .btn{min-width:120px;text-align:center}
+@media(max-width:760px){.slide{--u:.8px;height:auto}.slide .in{height:auto;padding:20px 16px 40px}.slide h1{font-size:23px;margin:14px 0 18px;text-align:left}.slide .ttl{font-size:15px}.slide .note{font-size:14px}.slide .mid{gap:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards>div{padding:14px 8px}.two{grid-template-columns:minmax(0,1fr);gap:12px}.flow{flex-direction:column;align-items:stretch;gap:10px}.flow>div{flex:none;padding:16px}.flow>i{align-self:center;border-width:16px 16px 0;border-color:var(--fill) transparent transparent}.flow .ico{width:60px;height:60px;margin-bottom:8px}.agenda .in{display:block;border-width:8px}.agenda h1{margin:0 0 14px}.agenda br{display:none}.agenda li a{font-size:18px;gap:12px}.turn .btn{min-width:0;padding:9px 18px}}
+:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--main);outline-offset:2px}
+h1:focus-visible{outline:0}
+@media(max-width:600px){main{padding-top:20px}h1{font-size:25px}.panel{padding:18px}.lead{padding:20px}.bar>div{padding-left:10px;padding-right:10px;gap:0;justify-content:space-between}.bar a{font-size:13px;padding:8px 7px}.bar .gear{margin-left:0}.bar .gear svg{display:none}.list a{padding:12px 14px;gap:12px}.task a::after{display:none}.wait{padding:12px 14px;gap:12px}.task button{min-width:88px;margin:0 12px 0 0}}
+@media(max-width:385px){.bar>div{padding-left:6px;padding-right:6px}.bar a{font-size:12px;padding:8px 5px}}
+</style>
+</head>
+<body>
+<div class="bar"><div id="nav"></div></div>
+<main id="view"></main>
+
+<script>
+/* ===== 中身。文章を直すときは、ここだけを直す ===== */
+const ICONS = {
+  find: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+  web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',
+  make: '<path d="M6 3h8l5 5v13H6zM14 3v5h5M12.500 11.500v6M9.500 14.500h6"/>',
+  fix: '<path d="m4 20 1-4L16 5l3 3L8 19zM13.500 7.500l3 3"/>',
+  sum: '<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>',
+  box: '<path d="M3 6h6l2 3h10v11H3zM3 13h18"/>',
+  talk: '<path d="M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5"/>',
+  ask: '<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.9.500-1.200 1-1.200 2M12 17v.1"/>',
+  check: '<path d="m5 12.500 5 5L19.500 7"/>',
+  pc: '<path d="M4 5h16v11H4zM2 20h20"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.500-8A6 6 0 0 1 18 9.500a4.300 4.300 0 0 1-.500 8.500z"/>',
+  loop: '<path d="M19.500 10A8 8 0 0 0 5 8M4.500 14A8 8 0 0 0 19 16M5 3.500V8h4.500M19 20.500V16h-4.500"/>',
+  memo: '<path d="M6 3h12v18l-6-4.500L6 21z"/>'
+};
+const ico = k => `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></span>`;
+const card = (k, t, d, cls = "") => `<div class="${cls}">${ico(k)}<h3>${t}</h3><p>${d}</p></div>`;
+const PACK = `<p class="note">※ スターターパックを入れたパソコンでできることです。入れていないパソコンでは、同じように頼んでも、このとおりに動くとは限りません。</p>`;
+const GUIDES = {
+  know: {
+    tab: "知っておくこと",
+    // 話のまとまり: [名前, 枚数]
+    groups: [["アプリについて", 3], ["スターターパックでできるようになること", 2]],
+    // 1 枚ごとに [目次と左上に出す短い題, 結論, 中身]
+    pages: [
+      ["頼めること", "パソコンでする作業は、ほとんど頼めます", `
+        <div class="cards">
+        ${card("find", "探す", "先月の請求書のファイルを探して")}
+        ${card("web", "調べる", "この補助金の条件をウェブで調べて")}
+        ${card("make", "作る", "この資料をもとに発表スライドを作って")}
+        ${card("fix", "直す", "この文章を短く、やわらかくして")}
+        ${card("sum", "まとめる", "この Excel を月ごとに集計して")}
+        ${card("box", "片付ける", "写真を撮影日ごとに分けて")}
+        ${card("talk", "相談する", "どう進めればいいか一緒に考えて")}
+        ${card("ask", "無理かなと思っても", "「こんなことできる？」と聞いてみてください", "key")}
+        </div>`],
+      ["許可の画面", "許可の画面は、読んでから押します", `
+        <p style="text-align:center">アプリは、大事な操作の前に「実行してよいですか」と聞いてきます。</p>
+        <div class="two">
+        <div>${ico("check")}<h3>書いてあることが分かる</h3><p>よければ許可します。<br><em>削除と送信</em>は、特によく読みます。</p></div>
+        <div>${ico("ask")}<h3>書いてあることが分からない</h3><p>許可せずにキャンセルして、こう聞きます。</p><p class="say">今の許可は何のため？</p></div>
+        </div>`],
+      ["送られる情報", "入力した内容は、AI の会社に送られます", `
+        <p class="warn">パスワードやクレジットカード番号など、<wbr>機密情報は入れないようにしてください</p>
+        <div class="flow">
+        <div><h3>あなたのパソコン</h3>${ico("pc")}<p>入力した文章<br>読ませた資料</p></div><i></i>
+        <div><h3>AI の会社</h3>${ico("cloud")}<p>受け取った内容をもとに、<br>AI が答えを作ります</p></div>
+        </div>`],
+      ["自動化", "繰り返す作業は、自動化できます", `
+        <div class="flow">
+        <div><h3>繰り返す作業</h3>${ico("loop")}<p>毎月の集計や、いつも同じ形で作る書類</p></div><i></i>
+        <div><h3>こう言う</h3>${ico("talk")}<p class="say">これ、自動化したい</p></div><i></i>
+        <div><h3>一緒に作る</h3>${ico("make")}<p>やり方を聞き取りながら、作ってくれます</p></div>
+        </div>${PACK}`],
+      ["好みやルール", "好みやルールを、覚えさせられます", `
+        <div class="flow">
+        <div><h3>こう伝える</h3>${ico("talk")}<p class="say">次からはこうして</p></div><i></i>
+        <div><h3>覚える</h3>${ico("memo")}<p>次からの会話でも使います</p></div><i></i>
+        <div><h3>守られないとき</h3>${ico("loop")}<p>100%守るとは限りません。もう一度伝えてください</p></div>
+        </div>${PACK}`]
+    ]
+  },
+  use: {
+    tab: "使い方", lead: "基本の使い方は、この 2 つです。",
+    pages: [
+      ["フォルダを選んで、やりたいことを送る", `
+        <p>写真は Claude のアプリです。赤い枠の所を、番号の順に押します。</p>
+        <h2 style="margin-top:20px">1. 「Code」を選ぶ</h2><p>ChatGPT のアプリでは「Codex」を選びます。</p><img class="photo" src="guide-images/claude-code-tab.png" alt="画面の左上で、右側の「&lt;/&gt;」のボタンが赤い枠で囲まれている">
+        <h2 style="margin-top:32px">2. いつものフォルダを選ぶ</h2><p>準備のときに作ったフォルダを選びます。毎回同じフォルダで大丈夫です。</p><img class="photo" src="guide-images/claude-folder-menu.png" alt="入力欄の左下のボタンを押し、出てきた一覧から「フォルダを開く」を選ぶ"><img class="photo" src="guide-images/claude-folder.png" alt="デスクトップを押し、「ClaudeCodeのワークスペース」を選んで「開く」を押す">
+        <h2 style="margin-top:32px">3. やりたいことを書いて送る</h2><p>短くて構いません。足りないことは、アプリが質問してくれます。</p><img class="photo" src="guide-images/claude-input.png" alt="文章を書く欄が赤い枠で囲まれている">`],
+      ["用件が変わったら、新しい会話を始める", `<p>前の会話の内容は、基本的に引き継がれません。残したいことは「覚えておいて」と伝えてください。</p><img class="photo" src="guide-images/claude-new-chat.png" alt="画面の左上で「新規作成」が赤い枠で囲まれている">`]
+    ]
+  }
+};
+
+// [設定に書く言葉, 質問, 補足, 答え（よく分かる / 少し / 分からない）]
+const QUESTIONS = [
+  ["拡張子", "ファイルの「拡張子」とは何か、知っていますか？", "", ["知っている", "聞いたことはある", "知らない"]],
+  ["ZIP ファイルの展開", "ZIP ファイルを受け取ったとき、自分で中身を取り出せますか？", "", ["取り出せる", "自信がない", "取り出せない"]],
+  ["ファイルのパス", "ファイルの「パス」とは何か、知っていますか？", "パスワードのことではありません。", ["知っている", "聞いたことはある", "知らない"]],
+  ["クラウド保存", "「ファイルをクラウドに保存する」と言われて、意味が分かりますか？", "", ["分かる", "なんとなく分かる", "分からない"]],
+  ["プロンプト", "AI の話で出てくる「プロンプト」の意味が分かりますか？", "", ["分かる", "なんとなく分かる", "分からない"]],
+  ["ターミナル・コマンドプロンプト", "「ターミナル」や「コマンドプロンプト」を使ったことがありますか？", "", ["よく使う", "使ったことはある", "ない・分からない"]],
+  ["スキル（エージェントの機能）", "Claude Code や Codex に「スキル」という機能があることを知っていますか？", "仕事やパソコン操作の腕前のことではなく、アプリの機能の名前です。", ["使ったことがある", "聞いたことはある", "知らない"]],
+  ["Git", "「Git（ギット）」というソフトを使ったことがありますか？", "", ["使っている", "聞いたことはある", "ない・分からない"]]
+];
+const LENGTHS = ["短く", "ふつう", "くわしく"];
+
+// 名前は starter-pack/extras/INDEX.md とそろえる
+const OPTIONS = [
+  ["音声入力を整える", "声で入力した文章の間違いを直す", "声で入力した文章の言い間違いや変換ミスを直してから、作業を始めます。"],
+  ["PDF セット", "PDF を作る・つなげる・分ける", "作った文書や表を PDF にします。PDF をつなげる、必要なページだけ抜き出す、といったこともできます。"],
+  ["Discord で知らせる", "作業が終わったらスマホに通知する", "無料のアプリ「Discord」に、作業の終わりを知らせたり、ファイルを送ったりします。登録のしかたから案内します。"],
+  ["やることリスト", "やることを期限つきの表で管理する", "やること、期限、進み具合を 1 つの表にまとめ、頼むだけで書き足したり直したりできます。"]
+];
+
+const TASKS = [
+  ["know", "知っておくことを読む", "約 2 分", "#know", "確認した"],
+  ["talk", "話し方を設定する", "約 2 分", "#talk/1", "設定した"],
+  ["use", "使い方を見る", "約 1 分", "#use", "確認した"]
+];
+
+/* ===== 動き ===== */
+const KEY = "starter-guide-v3";
+let state = { done: {}, ready: false, finished: false, q: {}, length: "ふつう", free: "" };
+try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY)) }; } catch (e) { /* 保存できない環境では毎回最初から */ }
+const isReady = () => state.ready || !!window.STARTER_PACK_READY; // state.ready は手で押したときだけ
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 同上 */ } };
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const home = () => state.finished ? "#home" : "#start";
+const row = (href, title, note, before = "", cls = "", after = "") =>
+  `<li class="${cls}"><a href="${href}">${before}<span><strong>${title}</strong>${note ? `<small>${note}</small>` : ""}</span>${after}</a></li>`;
+const copyBox = (id, text, rows) =>
+  `<textarea id="${id}" rows="${rows}" readonly aria-label="アプリに送る文章">${esc(text)}</textarea><button data-copy="${id}">文章をコピー</button>`;
+const PASTE = `<p class="hint" style="margin-top:14px">アプリの入力欄を押してから、Windows は Ctrl キーと V、Mac は ⌘ キーと V を同時に押すと貼り付けられます。</p>`;
+
+let from = ""; // 話し方の設定を、どの画面から開いたか
+const viaSettings = () => state.finished || from === "settings";
+
+function start() {
+  const left = TASKS.filter(t => !state.done[t[0]]).length;
+  const list = TASKS.map(([k, t, n, h, b]) => {
+    const d = state.done[k];
+    return `<li class="task${d ? " done" : ""}"><a href="${h}"><span class="check" aria-hidden="true">${d ? "✓" : ""}</span><span><strong>${t}</strong><small>${n}</small></span></a>
+      <button class="plain" data-act="toggle" data-key="${k}" aria-label="${t}: ${d ? "取り消す" : b}">${d ? "取り消す" : b}</button></li>`;
+  }).join("");
+  const ready = isReady(), all = !left && ready;
+  const head = all
+    ? `<div class="finish" role="status"><i aria-hidden="true">✓</i><h1>セットアップが完了しました</h1><p>アプリに戻り、最後に出ている案内のとおりに始めてください。</p></div>`
+    : left ? `<div class="lead"><h1>はじめに、3 つだけお願いします</h1><p>アプリが準備をしている間に、上から順に開いてください。終わったら、この「セットアップ」の画面に戻って右のボタンを押します。</p></div>`
+      : `<div class="lead"><h1>あとは、アプリの準備を待つだけです</h1><p>アプリに質問や許可の画面が出ていないか、ときどき見てください。話し方の設定の文章も、アプリに送っておいてください。終わると、この画面が自動で変わります。</p></div>`;
+  const undo = state.ready && !window.STARTER_PACK_READY ? `<button class="plain" data-act="unready">取り消す</button>` : "";
+  const app = `<li class="wait${ready ? " done" : ""}"><span class="check" aria-hidden="true">${ready ? "✓" : ""}</span><span><strong>アプリの準備</strong><small>自動で進みます。終わると印が付きます</small></span><em>${ready ? "完了" : "準備中"}</em>${undo}</li>`;
+  return `${head}
+    <ul class="list">${list}${app}</ul>
+    ${all ? `<p><button data-act="finish">この案内を閉じて、ホームを開く</button></p>` : ""}
+    ${!left && !ready ? `<p class="sub">アプリに「緑の印が出ます」と出たのに変わらないときは、<button class="plain" data-act="ready">準備ができた</button> を押してください。</p>` : ""}
+    <p class="sub">余裕があれば、<a class="back" style="margin:0;font-size:inherit" href="#add">機能の追加</a>も見てみてください。後からでもできます。</p>`;
+}
+
+function homeView() {
+  return `<h1>何を見ますか？</h1><ul class="list">
+    ${row("#know", "知っておくこと", "できること、気をつけること")}
+    ${row("#use", "使い方", "フォルダの選び方、頼み方")}
+    ${row("#add", "機能の追加", "便利な機能を後から入れる")}</ul>
+    <p class="sub">困ったときは、アプリに「何ができる？」と送ってください。</p>`;
+}
+
+// 「知っておくこと」のスライド。n = 0 は目次
+function slides(n) {
+  const g = GUIDES.know, total = g.pages.length;
+  let i = 0, group = "";
+  const list = g.groups.map(([name, count]) => {
+    if (n > i && n <= i + count) group = name;
+    return `<h2>${name}</h2><ol>${g.pages.slice(i, i + count).map(([t]) => `<li><a href="#know/${++i}"><b>${i}</b>${t}</a></li>`).join("")}</ol>`;
+  }).join("");
+  const p = g.pages[n - 1];
+  const page = n
+    ? `<section class="slide"><div class="in"><p class="ttl">${group === g.groups[0][0] ? "アプリ" : "スターターパック"}：${p[0]}</p><h1>${p[1]}</h1><div class="mid">${p[2]}</div></div><span class="no">${n} / ${total}</span></section>`
+    : `<section class="slide agenda"><div class="in"><h1>知って<br>おくこと</h1><div>${list}</div></div></section>`;
+  const back = n ? `<a class="btn plain" href="#know${n > 1 ? "/" + (n - 1) : ""}">前へ</a>` : "<span></span>";
+  const next = n < total ? `<a class="btn" href="#know/${n + 1}">${n ? "次へ" : "読み始める"}</a>`
+    : `<a class="btn" href="${home()}">「${state.finished ? "ホーム" : "セットアップ"}」に戻る</a>`;
+  return `<div class="deck">${page}</div><div class="turn">${back}${next}</div>`;
+}
+
+function guide(key, n) {
+  const g = GUIDES[key], total = g.pages.length;
+  if (!n) return `<h1>${g.tab}</h1><p>${g.lead}</p><ul class="list">${g.pages.map((p, i) => row(`#${key}/${i + 1}`, p[0], "")).join("")}</ul>`;
+  const [title, body] = g.pages[n - 1];
+  return `<a class="back" href="#${key}">「${g.tab}」の一覧に戻る</a><p class="sub" style="margin:0">${g.tab}　${n} / ${total}</p><h1>${title}</h1><div class="panel">${body}</div>
+    <div class="row">${n > 1 ? `<a class="btn plain" href="#${key}/${n - 1}">前へ</a>` : "<span></span>"}${n < total ? `<a class="btn" href="#${key}/${n + 1}">次へ</a>` : ""}</div>`;
+}
+
+const seg = (name, choices, value) => `<div class="seg">${choices.map((c, i) =>
+  `<label><input type="radio" name="${name}" value="${i}"${value === i ? " checked" : ""}><span>${c}</span></label>`).join("")}</div>`;
+
+function talkText() {
+  const pick = lv => QUESTIONS.filter(([w]) => (state.q[w] ?? 2) === lv).map(q => q[0]).join("、") || "なし";
+  return `私への話し方を設定してください。
+
+このパソコンで開くすべてのフォルダと、今後のすべての会話に効く設定として保存してください。今の会話だけ、または今開いているフォルダだけの設定にはしないでください。すでに話し方の設定があれば、次の内容に置き換えてください。
+
+【進め方】
+スターターパック（starter-pack フォルダ）の中の talk-style/SETUP.md を読み、その手順どおりに、同じ場所にあるひな形 template.md を使って設定してください。見つからないときは、自己流で進めずに教えてください。
+
+【私の答え】
+・よく分かる言葉（そのまま使ってよい）: ${pick(0)}
+・少し分かる言葉（短い補足を付ける）: ${pick(1)}
+・分からない言葉（やさしく言い換える）: ${pick(2)}
+・説明の長さ: ${state.length}
+・その他の要望: ${state.free.trim() || "なし"}`;
+}
+
+function talk(n) {
+  const head = t => `<p class="sub" style="margin:0">話し方の設定　${n} / 3</p><h1>${t}</h1>`;
+  if (n === 1) return head("言葉について教えてください") +
+    `<p>答えに合わせて、アプリの説明の仕方が変わります。迷ったら、右側の答えを選んでください。</p>
+    <div class="panel">${QUESTIONS.map(([w, q, note, c], i) => `<fieldset><legend>${q}</legend>${note ? `<p class="hint">${note}</p>` : ""}${seg("q" + i, c, state.q[w])}</fieldset>`).join("")}</div>
+    <p class="sub" id="left" aria-live="polite"></p>
+    <div class="row"><span></span><a class="btn" href="#talk/2">次へ</a></div>`;
+  if (n === 2) return head("好みを教えてください") +
+    `<div class="panel"><fieldset><legend>説明の長さは、どれが好みですか？</legend>${seg("length", LENGTHS, LENGTHS.indexOf(state.length))}</fieldset>
+    <fieldset style="border:0;padding-bottom:0"><legend><label for="free">ほかに、話し方や答え方の要望はありますか？（なくても構いません）</label></legend>
+    <p class="hint">例: 「〇〇さん」と呼んでほしい。友達のように話してほしい。結論を先に書いてほしい。</p>
+    <textarea id="free" rows="4">${esc(state.free)}</textarea></fieldset></div>
+    <div class="row"><a class="btn plain" href="#talk/1">前へ</a><a class="btn" href="#talk/3">次へ</a></div>`;
+  return head("この文章をアプリに送ってください") +
+    `<div class="panel">${copyBox("result", talkText(), 8)}${PASTE}</div>
+    <div class="row"><a class="btn plain" href="#talk/2">前へ</a><a class="btn" href="${viaSettings() ? "#settings" : "#start"}">${viaSettings() ? "「設定」" : "「セットアップ」"}に戻る</a></div>`;
+}
+
+function add(n) {
+  if (!n) return `<h1>機能の追加</h1><p>余裕があるときに、欲しいものだけ追加してください。</p>
+    <ul class="list">${OPTIONS.map((o, i) => row(`#add/${i + 1}`, o[0], o[1], "", "", "")).join("")}</ul>`;
+  const [t, , d] = OPTIONS[n - 1];
+  return `<a class="back" href="#add">機能の一覧に戻る</a><h1>${t}</h1><p>${d}</p>
+    <div class="panel"><h2>この文章をアプリに送ると、追加されます</h2>${copyBox("opt", `スターターパックの追加機能「${t}」を導入してください。`, 2)}${PASTE}</div>`;
+}
+
+function settings() {
+  return `<h1>設定</h1><ul class="list">
+    ${row("#talk/1", "話し方を変える", "説明の長さ、言葉の難しさ、呼び方など")}</ul>
+    ${state.finished ? `<p><button class="plain" data-act="restart">セットアップのチェックリストをもう一度出す</button></p>` : ""}`;
+}
+
+function render(focus) {
+  let [page, n] = location.hash.slice(1).split("/");
+  n = parseInt(n) || 0;
+  const size = { know: GUIDES.know.pages.length, use: GUIDES.use.pages.length, talk: 3, add: OPTIONS.length };
+  const ok = ["start", "home", "settings"].includes(page) || (page in size && n <= size[page]);
+  if (!ok || (page === "start" && state.finished) || (page === "home" && !state.finished)) { location.replace(home()); return; }
+  if (page === "talk" && !n) n = 1;
+  if (page !== "talk") from = page;
+  $("view").innerHTML = page === "start" ? start() : page === "home" ? homeView() : page === "settings" ? settings()
+    : page === "talk" ? talk(n) : page === "add" ? add(n) : page === "know" ? slides(n) : guide(page, n);
+  $("view").classList.toggle("wide", page === "know");
+  const tabs = [[home().slice(1), state.finished ? "ホーム" : "セットアップ"], ["know", "知っておくこと"], ["use", "使い方"],
+    ["add", "機能の追加"]];
+  const now = page !== "talk" ? page : viaSettings() ? "settings" : "start"; // 話し方の設定は、入ってきた所のタブに印を付ける
+  $("nav").innerHTML = tabs.map(([k, t]) => `<a href="#${k}"${k === now ? ' aria-current="page"' : ""}>${t}</a>`).join("") +
+    `<a class="gear" href="#settings"${now === "settings" ? ' aria-current="page"' : ""}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6L7 7M17 17l2.4 2.4M19.4 4.6L17 7M7 17l-2.4 2.4"/></svg>設定</a>`;
+  if (page === "talk" && n === 1) left();
+  if (focus) { scrollTo(0, 0); const h = document.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+
+function left() {
+  const k = QUESTIONS.filter(([w]) => state.q[w] === undefined).length;
+  $("left").textContent = k ? `まだ答えていない質問が ${k} 個あります。そのまま進むと「分からない」として扱います。` : "すべて答えました。";
+}
+
+const ACT = {
+  toggle: b => { const k = b.dataset.key; state.done[k] = !state.done[k]; render(false); document.querySelector(`[data-key="${k}"]`).focus(); },
+  ready: () => { state.ready = true; render(false); },
+  unready: () => { state.ready = false; render(false); },
+  finish: () => { state.finished = true; location.hash = "#home"; },
+  restart: () => { state.finished = false; state.ready = false; state.done = {}; location.hash = "#start"; }
+};
+
+async function copy(btn) {
+  const box = $(btn.dataset.copy), label = btn.textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(box.value); ok = true; }
+  catch (e) { box.focus(); box.select(); ok = document.execCommand("copy"); }
+  btn.textContent = ok ? "コピーしました" : "上の文章を選んでコピーしてください";
+  setTimeout(() => btn.textContent = label, 2500);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.copy) copy(b);
+  if (b.dataset.act) { ACT[b.dataset.act](b); save(); }
+});
+document.addEventListener("change", e => {
+  const { name, value } = e.target;
+  if (name === "length") state.length = LENGTHS[value];
+  else if (/^q\d+$/.test(name)) { state.q[QUESTIONS[name.slice(1)][0]] = +value; left(); }
+  save();
+});
+document.addEventListener("input", e => { if (e.target.id === "free") { state.free = e.target.value; save(); } });
+// スライドは、矢印キーと横へのスワイプでも送れる
+function turn(d) {
+  const m = location.hash.match(/^#know(?:\/(\d+))?$/);
+  if (!m) return;
+  const n = +(m[1] || 0) + d;
+  if (n >= 0 && n <= GUIDES.know.pages.length) location.hash = n ? `#know/${n}` : "#know";
+}
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowRight") turn(1);
+  if (e.key === "ArrowLeft") turn(-1);
+});
+let touch = null;
+document.addEventListener("touchstart", e => { touch = e.touches.length === 1 && e.target.closest(".slide") ? e.touches[0] : null; }, { passive: true });
+document.addEventListener("touchend", e => {
+  if (!touch) return;
+  const x = e.changedTouches[0].clientX - touch.clientX, y = e.changedTouches[0].clientY - touch.clientY;
+  if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 2) turn(x < 0 ? 1 : -1);
+});
+addEventListener("hashchange", () => render(true));
+render(false);
+
+// 準備が全部終わると、エージェントが starter-pack/setup-done.js を作る（SETUP.md の 5）。できるまで数秒おきに見る
+(function watch() {
+  if (window.STARTER_PACK_READY) return;
+  const s = document.createElement("script");
+  s.src = `starter-pack/setup-done.js?${Date.now()}`;
+  s.onload = s.onerror = () => {
+    s.remove();
+    if (window.STARTER_PACK_READY && location.hash === "#start") render(false);
+    setTimeout(watch, 4000);
+  };
+  document.head.append(s);
+})();
+</script>
+</body>
+</html>
