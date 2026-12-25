@@ -37,4 +37,7 @@ The pack itself sends nothing to the developer.
 
 ## License
 
-[MIT](LICENSE). This is a personal project, not an official product of Anthropic or OpenAI.
+[CC BY-ND 4.0](LICENSE). Free to use, including at work, and anything you make with the pack is yours.
+You may not share modified versions of the page or the pack.
+
+This is a personal project, not an official product of Anthropic or OpenAI.

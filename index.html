@@ -122,7 +122,7 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;marg
 
 <section id="s2">
 <h2><b>2</b>ダウンロードする</h2>
-<a id="get" href="starter-pack.zip" download>スターターパックをダウンロード</a><p id="msg">ZIP（ファイルを 1 つにまとめたもの）・約 279 KB</p>
+<a id="get" href="starter-pack.zip" download>スターターパックをダウンロード</a><p id="msg">ZIP（ファイルを 1 つにまとめたもの）・約 285 KB</p>
 <p>ダウンロードしたファイルは、<strong>開かなくて大丈夫です。</strong></p>
 </section>
 
@@ -165,7 +165,7 @@ ZIP は新しいフォルダに展開し、SETUP.md に従って進めてくだ�
 <p class="voice"><button type="button" class="plain" data-open="fb">意見や困ったことを送る</button></p>
 </section>
 </main>
-<footer><div class="in"><button type="button" class="link" data-open="qr">QR コード</button><button type="button" class="link" data-open="log">更新履歴</button><a href="https://yukmmz.github.io/" target="_blank" rel="noopener">ほかのアプリ</a><a href="https://github.com/yukmmz/coding-agent-starter-pack" target="_blank" rel="noopener">GitHub</a><p>無料。写すことも、配ることも自由です（MIT ライセンス）。</p></div></footer>
+<footer><div class="in"><button type="button" class="link" data-open="qr">QR コード</button><button type="button" class="link" data-open="log">更新履歴</button><a href="https://yukmmz.github.io/" target="_blank" rel="noopener">ほかのアプリ</a><a href="https://github.com/yukmmz/coding-agent-starter-pack" target="_blank" rel="noopener">GitHub</a><p>無料で、仕事にも使えます。これを使って作ったものは、あなたのものです。このページやスターターパックを作り変えて配ることはできません（<a href="https://creativecommons.org/licenses/by-nd/4.0/deed.ja" target="_blank" rel="license noopener">CC BY-ND 4.0</a>）。© 2026 Yu Kamimizu</p></div></footer>
 <dialog id="fb" aria-labelledby="fbTitle"><form id="fbForm" novalidate><h2 id="fbTitle">フィードバックを送る</h2><p>分かりにくかった所、うまくいかなかったこと、ほしい機能などをお寄せください。</p>
 <label>内容<textarea id="fbMessage" maxlength="2000" rows="6" placeholder="例: 手順 3 で、文章を送っても始まらなかった"></textarea></label>
 <label>連絡先（任意・返信がほしい場合）<input id="fbContact" type="text" maxlength="200" autocomplete="email"></label>
@@ -241,7 +241,7 @@ draw();
 const copy=async(b,t)=>{try{await navigator.clipboard.writeText(t.textContent);b.textContent="コピーしました";setTimeout(()=>b.textContent="文章をコピー",2500)}catch{t.closest("details")?.setAttribute("open","");getSelection().selectAllChildren(t);b.textContent="Ctrl（Mac は ⌘）と C を押してください"}};
 $("copy").onclick=()=>copy($("copy"),$("prompt"));
 // 版と更新履歴。新しい順に書き、先頭を今の版とする
-const LOG=[["0.1.1","2026-12-25",["このページの題名と、案内ページ「はじめに」の上のバーに、「コーディングエージェントスターターパック」という名前を入れました。"]],["0.1.0","2026-12-25",["最初の版を公開しました。"]]];
+const LOG=[["0.1.2","2026-12-25",["ライセンスを CC BY-ND 4.0 に変えました。使い方は今までと変わりません。"]],["0.1.1","2026-12-25",["このページの題名と、案内ページ「はじめに」の上のバーに、「コーディングエージェントスターターパック」という名前を入れました。"]],["0.1.0","2026-12-25",["最初の版を公開しました。"]]];
 document.querySelectorAll("[data-ver]").forEach(x=>x.textContent="v"+LOG[0][0]);
 $("logList").innerHTML=LOG.map(([v,d,a])=>`<h3>v${v}（${d}）</h3><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("");
 // 小窓。Esc はブラウザが閉じる。外側を押しても閉じる
