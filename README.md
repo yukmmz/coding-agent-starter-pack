@@ -1,4 +1,4 @@
-# Coding Agent Starter Pack
+# Claude Code / Codex Starter Pack
 
 *English / [日本語](README_ja.md)*
 
